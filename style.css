@@ -1,0 +1,886 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+.fullScreen {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.fullScreen .mainScreen {
+  width: 100%;
+  height: 94%;
+  background: rgb(0, 0, 0);
+  padding: 0.15rem 0 0 0.1rem;
+  position: relative;
+  overflow: hidden;
+  background-image: url("https://4kwallpapers.com/images/walls/thumbs_3t/20828.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.fullScreen .mainScreen .icons {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.fullScreen .mainScreen .icons .icon {
+  width: 6rem;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: absolute;
+}
+.fullScreen .mainScreen .icons .icon:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.fullScreen .mainScreen .icons .icon:active {
+  border: 2px solid rgba(255, 255, 255, 0.1882352941);
+}
+.fullScreen .mainScreen .icons .icon img {
+  width: 50%;
+  height: 50%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.fullScreen .mainScreen .icons .icon p {
+  margin-top: 0.2rem;
+  font-size: 0.6rem;
+  text-align: center;
+  font-weight: 500;
+  color: rgb(235, 235, 235);
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+.fullScreen .mainScreen .context-menu {
+  position: absolute;
+  z-index: 11;
+  display: none;
+  background: #222222;
+  border-radius: 4px;
+  border: 1px solid #898989;
+  color: whitesmoke;
+  min-width: 8rem;
+}
+.fullScreen .mainScreen .context-menu ul {
+  padding: 0.1rem;
+  list-style: none;
+}
+.fullScreen .mainScreen .context-menu ul li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 0.3rem 0.5rem 0.3rem;
+  cursor: default;
+}
+.fullScreen .mainScreen .context-menu ul li:hover {
+  background: rgba(255, 255, 255, 0.231372549);
+}
+.fullScreen .mainScreen .context-menu ul li i {
+  color: rgb(156, 156, 156);
+}
+.fullScreen .mainScreen .context-menu ul li .left {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.fullScreen .mainScreen .context-menu .left i {
+  font-size: 1.1rem;
+}
+.fullScreen .mainScreen .context-menu .left img {
+  width: 1.2rem;
+}
+.fullScreen .mainScreen .calculator {
+  background: rgba(72, 72, 72, 0.9);
+  width: 286px;
+  z-index: 12;
+  position: absolute;
+  top: 10%;
+  left: 30%;
+  display: flex;
+  flex-direction: column;
+  font-family: "Arimo", sans-serif;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  cursor: default;
+}
+.fullScreen .mainScreen .calculator.hidden {
+  display: none;
+}
+.fullScreen .mainScreen .calculator .title-bar {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  gap: 6px;
+  cursor: move;
+}
+.fullScreen .mainScreen .calculator .title-bar span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.fullScreen .mainScreen .calculator .close-btn {
+  background: #ff5f57;
+  cursor: pointer;
+}
+.fullScreen .mainScreen .calculator .min-btn {
+  background: #ffbd2e;
+}
+.fullScreen .mainScreen .calculator .max-btn {
+  background: #28c840;
+}
+.fullScreen .mainScreen .calculator .display {
+  color: white;
+  font-size: 2.6rem;
+  padding: 10px;
+  text-align: right;
+}
+.fullScreen .mainScreen .calculator .buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 1rem;
+}
+.fullScreen .mainScreen .calculator .buttons button {
+  border-radius: 50%;
+  font-weight: 600;
+  padding: 18px 0;
+  font-size: 1.1rem;
+  border: none;
+  outline: none;
+  background: #333;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.fullScreen .mainScreen .calculator .buttons button:hover {
+  background: #3b3b3b;
+}
+.fullScreen .mainScreen .calculator .buttons button:active {
+  scale: 0.9;
+}
+.fullScreen .mainScreen .calculator .buttons .orange {
+  background: #ff9500;
+  color: white;
+}
+.fullScreen .mainScreen .calculator .buttons .orange:hover {
+  background: #e08300;
+}
+.fullScreen .mainScreen .calculator .buttons .gray {
+  background: #a5a5a5;
+  color: black;
+  font-weight: 600;
+}
+.fullScreen .mainScreen .calculator .buttons .gray:hover {
+  background: #929191;
+}
+.fullScreen .mainScreen .calculator .buttons .zero {
+  grid-column: span 2;
+  border-radius: 2rem;
+  text-align: start;
+  padding: 0 1.5rem;
+}
+.fullScreen .mainScreen .notepadWindow {
+  position: absolute;
+  top: 15%;
+  left: 20%;
+  width: 470px;
+  height: 350px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  z-index: 12;
+}
+.fullScreen .mainScreen .notepadWindow.hidden {
+  display: none;
+}
+.fullScreen .mainScreen .notepadWindow .titleBar {
+  height: 28px;
+  background: #f2f2f2;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border-bottom: 1px solid #ccc;
+}
+.fullScreen .mainScreen .notepadWindow .titleBar .noteCloseBtn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f56;
+  margin-right: 8px;
+  cursor: pointer;
+  border: 1px solid #e0443e;
+}
+.fullScreen .mainScreen .notepadWindow .titleBar .title {
+  font-size: 0.9rem;
+  color: #333;
+  font-weight: bold;
+}
+.fullScreen .mainScreen .notepadWindow .noteArea {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 8px;
+  font-family: "Courier New", Courier, monospace;
+  resize: none;
+  font-size: 1.3rem;
+  word-spacing: -5px;
+}
+.fullScreen .mainScreen .terminal {
+  width: 600px;
+  height: 400px;
+  background: #111;
+  color: #00ff00;
+  font-family: monospace;
+  border-radius: 6px;
+  border: 1px solid #444;
+  position: absolute;
+  top: 20%;
+  left: 20%;
+  z-index: 13;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+  transition: opacity 0.52s cubic-bezier(0.19, 1, 0.22, 1), transform 0.32s ease;
+}
+.fullScreen .mainScreen .terminal.show {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.fullScreen .mainScreen .terminal.hide {
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+}
+.fullScreen .mainScreen .terminal.hidden {
+  display: none;
+}
+.fullScreen .mainScreen .terminal .terminal-header {
+  background: #222;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  cursor: move;
+  border-radius: 6px 6px 0 0;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+.fullScreen .mainScreen .terminal .terminal-header .close-btn {
+  width: 14px;
+  height: 14px;
+  background: #ff5f57;
+  border-radius: 50%;
+  margin-right: 8px;
+  cursor: pointer;
+  border: 1px solid #e0443e;
+}
+.fullScreen .mainScreen .terminal .terminal-header p {
+  flex: 1;
+  text-align: center;
+  color: #aaa;
+  font-size: 1rem;
+}
+.fullScreen .mainScreen .terminal .terminal-body {
+  flex: 1;
+  padding: 8px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.fullScreen .mainScreen .terminal .terminal-body pre {
+  margin: 0;
+}
+.fullScreen .mainScreen .terminal .terminal-body .input-line {
+  display: flex;
+  align-items: center;
+}
+.fullScreen .mainScreen .terminal .terminal-body .input-line span {
+  color: #00ff00;
+  margin-right: 4px;
+}
+.fullScreen .mainScreen .terminal .terminal-body .input-line input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #00ff00;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+.fullScreen .mainScreen .appWindow {
+  width: 80%;
+  height: 80%;
+  background: rgba(25, 25, 25, 0.95);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 14;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  transition: all 0.3s ease;
+  transform-origin: center;
+  animation-duration: 0.6s;
+  animation-fill-mode: both;
+}
+.fullScreen .mainScreen .appWindow.opening {
+  animation-name: instaMacOpen;
+}
+.fullScreen .mainScreen .appWindow.resizing {
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  cursor: nwse-resize;
+}
+.fullScreen .mainScreen .appWindow.hidden {
+  display: none;
+}
+.fullScreen .mainScreen .appWindow .appHeader {
+  height: 2rem;
+  background: rgba(50, 50, 50, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+  font-size: 0.8rem;
+  color: whitesmoke;
+}
+.fullScreen .mainScreen .appWindow .appHeader span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 0.4rem;
+}
+.fullScreen .mainScreen .appWindow .appHeader .closeBtn {
+  background: #ff5f57;
+  cursor: pointer;
+}
+.fullScreen .mainScreen .appWindow .appHeader .min-btn {
+  background: #ffbd2e;
+}
+.fullScreen .mainScreen .appWindow .appHeader .max-btn {
+  background: #28c840;
+}
+.fullScreen .mainScreen .appWindow .appContent {
+  flex: 1;
+}
+.fullScreen .mainScreen .appWindow .appContent iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.fullScreen .mainScreen .browser-window {
+  width: 75%;
+  height: 75%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 13;
+}
+.fullScreen .mainScreen .browser-window.active {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+.fullScreen .mainScreen .browser-window .topbar {
+  height: 28px;
+  background: linear-gradient(180deg, #e8e8e8, #cfcfcf);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 6px;
+}
+.fullScreen .mainScreen .browser-window .topbar .mac-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.fullScreen .mainScreen .browser-window .topbar .mac-btn.red {
+  background: #ff605c;
+}
+.fullScreen .mainScreen .browser-window .topbar .mac-btn.yellow {
+  background: #ffbd44;
+}
+.fullScreen .mainScreen .browser-window .topbar .mac-btn.green {
+  background: #00ca4e;
+}
+.fullScreen .mainScreen .browser-window .topbar p {
+  font-size: 0.8rem;
+  color: #333;
+  margin-left: auto;
+  margin-right: auto;
+}
+.fullScreen .mainScreen .browser-window .browser-content {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 28px);
+  background: #f5f5f5;
+}
+.fullScreen .mainScreen .browser-window .browser-content .address-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem;
+  background: #e4e4e4;
+  border-bottom: 1px solid #ccc;
+  position: relative;
+}
+.fullScreen .mainScreen .browser-window .browser-content .address-bar img {
+  position: absolute;
+  width: 2rem;
+  left: 1.8%;
+}
+.fullScreen .mainScreen .browser-window .browser-content .address-bar input {
+  flex: 1;
+  padding: 0.5rem 3rem;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+  outline: none;
+  font-size: 1.5rem;
+  width: 50%;
+}
+.fullScreen .mainScreen .browser-window .browser-content .address-bar button {
+  padding: 0.5rem 3rem;
+  border: none;
+  border-radius: 6px;
+  background: #007aff;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.fullScreen .mainScreen .browser-window .browser-content .address-bar button:hover {
+  background: #005ecb;
+}
+.fullScreen .mainScreen .browser-window .browser-content .address-bar button:active {
+  transform: scale(0.9);
+}
+.fullScreen .mainScreen .browser-window .web-view {
+  flex: 1;
+  background: #fff;
+  padding: 1rem;
+  overflow: auto;
+}
+.fullScreen .mainScreen .browser-window iframe {
+  width: 100%;
+  height: calc(100% - 28px);
+  border: none;
+}
+.fullScreen .mainScreen .browser-window.closing {
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0;
+}
+@keyframes instaMacOpen {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.fullScreen .taskBar {
+  position: relative;
+  width: 100%;
+  background: green;
+  height: 6%;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  padding: 0.1rem 0.6rem;
+  gap: 1rem;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+.fullScreen .taskBar .weathers {
+  color: #fff;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  position: absolute;
+  left: 1%;
+  cursor: default;
+  padding: 0.2rem 3rem 0.2rem 0.33rem;
+}
+.fullScreen .taskBar .weathers:hover {
+  background: rgba(255, 255, 255, 0.1137254902);
+  border-radius: 0.3rem;
+}
+.fullScreen .taskBar .weathers img {
+  width: 2rem;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.fullScreen .taskBar .weathers .we-text {
+  font-size: 0.7rem;
+}
+.fullScreen .taskBar .weathers .we-text p:nth-child(2) {
+  color: #e4e4e4;
+}
+.fullScreen .taskBar .weather-card {
+  position: absolute;
+  left: 0;
+  bottom: 3.5rem;
+  width: 15rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  -webkit-backdrop-filter: blur(15px);
+          backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transform: translateX(-110%);
+  opacity: 0;
+  transition: all 0.4s ease;
+  color: white;
+}
+.fullScreen .taskBar .weather-card .weather-header {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.fullScreen .taskBar .weather-card .weather-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.fullScreen .taskBar .weather-card .weather-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+.fullScreen .taskBar .weather-card .weather-body img {
+  width: 3rem;
+  height: 3rem;
+}
+.fullScreen .taskBar .weather-card .weather-body .temp {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.fullScreen .taskBar .weather-card .weather-body .condition {
+  font-size: 0.9rem;
+}
+.fullScreen .taskBar .weathers:hover + .weather-card,
+.fullScreen .taskBar .weather-card:hover {
+  transform: translateX(0);
+  opacity: 1;
+}
+.fullScreen .taskBar .apps {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  position: absolute;
+  left: 45%;
+  transform: translate(-50%);
+  transition: all 0.5s ease;
+}
+.fullScreen .taskBar .apps .app {
+  padding: 0.2rem 0.5rem;
+}
+.fullScreen .taskBar .apps .app img {
+  width: 1.8rem;
+}
+.fullScreen .taskBar .apps .app:hover {
+  background: rgba(255, 255, 255, 0.1137254902);
+  border-radius: 0.3rem;
+  transform: scale(1.15);
+}
+.fullScreen .taskBar .apps .app:active {
+  border-bottom: 2px solid rgb(0, 60, 255);
+}
+.fullScreen .taskBar .systemLife {
+  color: whitesmoke;
+  padding: 0.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 2;
+}
+.fullScreen .taskBar .systemLife:hover {
+  background: rgba(255, 255, 255, 0.168627451);
+  border-radius: 0.3rem;
+}
+.fullScreen .taskBar .systemLife span {
+  position: relative;
+}
+.fullScreen .taskBar .toolTip {
+  position: absolute;
+  bottom: 3.5rem;
+  right: 7rem;
+  background: #e730f0;
+  z-index: 2;
+  color: #fff;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.3rem;
+  font-size: 0.75rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+.fullScreen .taskBar .toolTip.show {
+  opacity: 1;
+}
+.fullScreen .taskBar .date-time {
+  font-size: 0.85rem;
+  color: rgb(248, 248, 248);
+  text-align: end;
+  padding: 0.1rem 0.25rem;
+  cursor: default;
+}
+.fullScreen .taskBar .date-time:hover {
+  background: rgba(255, 255, 255, 0.168627451);
+  border-radius: 0.3rem;
+}
+.fullScreen .taskBar .calendar-popup {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 3.5rem;
+  width: 18rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  backdrop-filter: blur(15px) saturate(180%);
+  -webkit-backdrop-filter: blur(15px) saturate(180%);
+  background: rgba(40, 40, 40, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: sans-serif;
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+.fullScreen .taskBar .calendar-popup .calendar-header {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.fullScreen .taskBar .calendar-popup .calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+  text-align: center;
+  font-size: 0.75rem;
+}
+.fullScreen .taskBar .calendar-popup .calendar-grid div {
+  padding: 0.3rem;
+  border-radius: 0.4rem;
+}
+.fullScreen .taskBar .calendar-popup .calendar-grid .today {
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: bold;
+  color: #fff;
+}
+.fullScreen .taskBar .startMenu {
+  position: absolute;
+  bottom: 3.2rem;
+  left: 45%;
+  transform: translateX(-50%) scale(0.9);
+  width: 22rem;
+  height: 25rem;
+  background: rgba(30, 30, 30, 0.85);
+  border-radius: 0.8rem;
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+.fullScreen .taskBar .startMenu .startContent {
+  padding: 1rem;
+  color: white;
+}
+.fullScreen .taskBar .startMenu .startContent .bottom {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8.8rem;
+}
+.fullScreen .taskBar .startMenu .startContent .top {
+  font-family: "Inter", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.fullScreen .taskBar .startMenu .startContent .top h3 {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+.fullScreen .taskBar .startMenu .startContent .top .right {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.fullScreen .taskBar .startMenu .startContent .grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.fullScreen .taskBar .startMenu .startContent .grid .sApp {
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.3rem 0.9rem 0.3rem;
+  text-align: center;
+  font-size: 0.75rem;
+  width: 5rem;
+  height: 5rem;
+}
+.fullScreen .taskBar .startMenu .startContent .grid .sApp img {
+  width: 75%;
+  height: 75%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.fullScreen .taskBar .startMenu .startContent .grid .sApp:hover {
+  background: rgba(255, 255, 255, 0.1254901961);
+}
+.fullScreen .taskBar .startMenu .startContent .bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.fullScreen .taskBar .startMenu .startContent .bottomRow .profile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+.fullScreen .taskBar .startMenu .startContent .bottomRow .profile img {
+  width: 1.6rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.fullScreen .taskBar .startMenu.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) scale(1);
+}
+.fullScreen .taskBar .systemSlide {
+  position: absolute;
+  bottom: 3.2rem;
+  right: 0.6rem;
+  width: 18rem;
+  background: rgba(30, 30, 30, 0.95);
+  -webkit-backdrop-filter: blur(15px);
+          backdrop-filter: blur(15px);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+  color: white;
+  transform: translateY(150%);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s ease;
+}
+.fullScreen .taskBar .systemSlide.show {
+  transform: translateY(0%);
+  opacity: 1;
+  pointer-events: auto;
+}
+.fullScreen .taskBar .systemSlide .quickGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+}
+.fullScreen .taskBar .systemSlide .quickGrid .tile {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 0.6rem;
+  text-align: center;
+  padding: 0.6rem 0.4rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.fullScreen .taskBar .systemSlide .quickGrid .tile:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.fullScreen .taskBar .systemSlide .quickGrid .tile.active {
+  background: #4da3ff;
+  box-shadow: 0 0 8px rgba(77, 163, 255, 0.7019607843);
+}
+.fullScreen .taskBar .systemSlide .quickGrid .tile i {
+  font-size: 1.2rem;
+}
+.fullScreen .taskBar .systemSlide .quickGrid .tile p {
+  font-size: 0.65rem;
+  margin-top: 0.2rem;
+}
+.fullScreen .taskBar .systemSlide .sliders {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.fullScreen .taskBar .systemSlide .sliders .sliderBox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.fullScreen .taskBar .systemSlide .sliders .sliderBox i {
+  font-size: 1rem;
+}
+.fullScreen .taskBar .systemSlide .sliders .sliderBox input[type=range] {
+  flex: 1;
+  accent-color: #4da3ff;
+  cursor: pointer;
+}
+.fullScreen .taskBar .systemSlide .batteryInfo {
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+  text-align: center;
+  opacity: 0.9;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}/*# sourceMappingURL=style.css.map */

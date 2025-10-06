@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Window 11 virtual OS|developed</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Arimo:ital,wght@0,400..700;1,400..700&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Borel&family=Bungee&family=Caveat:wght@400..700&family=Chela+One&family=Cinzel:wght@400..900&family=Comfortaa:wght@300..700&family=Dancing+Script:wght@400..700&family=Edu+NSW+ACT+Cursive:wght@400..700&family=Federant&family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend:wght@100..900&family=Michroma&family=Nanum+Myeongjo&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Oswald:wght@200..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Qwitcher+Grypen:wght@400;700&family=Rajdhani:wght@300;400;500;600;700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Twinkle+Star&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="fullScreen">
+      <div class="mainScreen">
+        <div class="icons">
+          <div class="icon" draggable="true">
+            <img src="icons/desktop-icon.png" alt="" />
+            <p>The PC</p>
+          </div>
+          <div class="icon" draggable="true">
+            <img src="icons/folder.png" alt="" />
+            <p>Iron-Man</p>
+          </div>
+          <div class="icon" draggable="true">
+            <img src="icons/calculator.png" alt="" />
+            <p>Calculator</p>
+          </div>
+          <div class="icon" draggable="true">
+            <img src="icons/web-page-browser.png" alt="" />
+            <p>Sudh Browser</p>
+          </div>
+          <div class="icon" draggable="true">
+            <img src="icons/terminal.png" alt="" />
+            <p>Terminal</p>
+          </div>
+          <div class="icon" draggable="true">
+            <img src="icons/sticky-note.png" alt="" />
+            <p>Notes</p>
+          </div>
+          <div class="icon" draggable="true">
+            <img src="icons/instagram.png" alt="" />
+            <p>Instagram</p>
+          </div>
+        </div>
+        <div class="calculator hidden" id="calculator">
+          <div class="title-bar">
+            <span class="close-btn" id="calcClose"></span>
+            <span class="min-btn"></span>
+            <span class="max-btn"></span>
+          </div>
+          <div class="display" id="calcDisplay">0</div>
+          <div class="buttons">
+            <button class="gray">AC</button>
+            <button class="gray">+/-</button>
+            <button class="gray">%</button>
+            <button class="orange">÷</button>
+
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+
+            <button class="orange">x</button>
+
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button class="orange">-</button>
+
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button class="orange">+</button>
+
+            <button class="zero">0</button>
+            <button>.</button>
+            <button class="orange">=</button>
+          </div>
+        </div>
+
+        <div class="notepadWindow hidden">
+          <div class="titleBar">
+            <div class="noteCloseBtn"></div>
+            <div class="title">Untitled - Notepad</div>
+          </div>
+          <textarea
+            class="noteArea"
+            placeholder="Type your notes here..."
+          ></textarea>
+        </div>
+        <div class="terminal hidden">
+          <div class="terminal-header">
+            <span class="close-btn"></span>
+            <p>Terminal</p>
+          </div>
+          <div class="terminal-body">
+            <pre>C:\Users\You&gt;_</pre>
+          </div>
+        </div>
+
+        <div class="appWindow instagramApp hidden">
+          <div class="appHeader">
+            <div class="macBtn">
+              <span class="closeBtn"></span>
+            <span class="min-btn"></span>
+            <span class="max-btn"></span>
+            </div>
+            <p>Instagram</p>
+          </div>
+          <div class="appContent">
+            <iframe src="https://www.instagram.com/p/Cx9RkXjo1rp/embed" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="context-menu">
+          <ul>
+            <li class="menu-item">
+              <div class="left">
+                <i class="ri-gallery-view-2 icon"></i>
+                <p>View</p>
+              </div>
+              <div class="right">
+                <i class="ri-arrow-right-s-line"></i>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="left">
+                <i class="ri-reset-right-fill icon"></i>
+                <p>Refresh</p>
+              </div>
+            </li>
+            <li class="menu-item has-submenu">
+              <div class="left">
+                <i class="ri-add-circle-line icon"></i>
+                <p>New</p>
+              </div>
+              <div class="right">
+                <i class="ri-arrow-right-s-line"></i>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="left">
+                <i class="ri-mac-line icon"></i>
+                <p>Personalize change</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <div class="left">
+                <img src="icons/terminal.png" alt="" />
+                <p>Open in Terminal</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="taskBar">
+        <div class="weathers">
+          <img src="icons/cloud-sun.png" alt="" />
+          <div class="we-text">
+            <p>28°C</p>
+            <p>Light rain</p>
+          </div>
+        </div>
+
+        <!-- Hidden weather card-->
+        <div class="weather-card">
+          <div class="weather-header">
+            <h3 class="location">Loading...</h3>
+          </div>
+          <div class="weather-body">
+            <img class="weather-icon" src="icons/cloud-sun.png" alt="" />
+          </div>
+          <p class="temp">--°C</p>
+          <p class="condition">---</p>
+        </div>
+        <div class="apps">
+          <div class="app window start-btn">
+            <img src="icons/window.png" alt="Start" />
+          </div>
+          <div class="app window">
+            <img src="icons/Window-Tabs.svg" alt="Tabs" />
+          </div>
+          <div class="app window">
+            <img src="icons/file-explorer.png" alt="Explorer" />
+          </div>
+          <div class="app window">
+            <img src="icons/finder.png" alt="finder_mac" />
+          </div>
+          <div class="app">
+            <img src="icons/whatsapp.png" alt="" />
+          </div>
+        </div>
+        <div class="systemLife">
+          <span class="wifi" data-info="WiFi Connected">
+            <i class="ri-wifi-line"></i>
+          </span>
+          <span class="volume" data-info="Volume: 70%">
+            <i class="ri-volume-up-line"></i>
+          </span>
+          <span class="battery" data-info="Battery: 10%">
+            <i class="ri-battery-low-line"></i>
+          </span>
+        </div>
+        <div id="toolTip" class="toolTip" aria-hidden="true"></div>
+        <div class="date-time">
+          <p class="time">00:00 PM</p>
+          <p class="date">01-10-2025</p>
+        </div>
+
+        <div class="calendar-popup">
+          <div class="calendar-header">
+            <span id="calendar-month-year"></span>
+          </div>
+          <div class="calendar-grid"></div>
+        </div>
+
+        <div class="startMenu">
+          <div class="startContent">
+            <div class="top">
+              <h3>Pinned</h3>
+              <div class="right">
+                <p>All</p>
+                <i class="ri-arrow-right-s-line"></i>
+              </div>
+            </div>
+            <div class="bottom">
+              <div class="grid">
+                <div class="sApp">
+                  <img src="icons/settings.png" alt="" />
+                  <p>Settings</p>
+                </div>
+                <div class="sApp">
+                  <img src="icons/netflix.png" alt="" />
+                  <p>Netflix</p>
+                </div>
+                <div class="sApp">
+                  <img src="icons/apple_music.png" alt="" />
+                  <p>Music</p>
+                </div>
+                <div class="sApp">
+                  <img src="icons/microsoft_word.png" alt="" />
+                  <p>Word</p>
+                </div>
+                <div class="sApp">
+                  <img src="icons/spotify.png" alt="" />
+                  <p>Spotify</p>
+                </div>
+                <div class="sApp">
+                  <img src="icons/telegram.png" alt="" />
+                  <p>Telegram</p>
+                </div>
+                <div class="sApp">
+                  <img src="icons/microsoft_powerpoint.png" alt="" />
+                  <p>PowerPoint</p>
+                </div>
+                <div class="sApp">
+                  <img src="icons/adobe_premiere.png" alt="" />
+                  <p>Adobe Premiere</p>
+                </div>
+              </div>
+              <div class="bottomRow">
+                <div class="profile">
+                  <img src="icons/user.png" alt="user" />
+                  <span>Sudhanshu</span>
+                </div>
+                <div class="power">
+                  <i class="ri-shut-down-line"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="systemSlide">
+          <div class="quickGrid">
+            <div class="tile">
+              <i class="ri-wifi-line"></i>
+              <p>Wi-Fi</p>
+            </div>
+            <div class="tile">
+              <i class="ri-bluetooth-line"></i>
+              <p>Bluetooth</p>
+            </div>
+            <div class="tile">
+              <i class="ri-moon-line"></i>
+              <p>Night Light</p>
+            </div>
+            <div class="tile">
+              <i class="ri-flight-takeoff-line"></i>
+              <p>Airplane</p>
+            </div>
+            <div class="tile">
+              <i class="ri-battery-saver-line"></i>
+              <p>Battery Saver</p>
+            </div>
+            <div class="tile">
+              <i class="ri-accessibility-line"></i>
+              <p>Accessibility</p>
+            </div>
+          </div>
+
+          <div class="sliders">
+            <div class="sliderBox">
+              <i class="ri-volume-up-line"></i>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="70"
+                class="volumeSlider"
+              />
+            </div>
+            <div class="sliderBox">
+              <i class="ri-sun-line"></i>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="60"
+                class="brightnessSlider"
+              />
+            </div>
+          </div>
+
+          <div class="batteryInfo">
+            🔋 Battery: <span id="batteryPercent">--%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,996 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+.fullScreen {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  .mainScreen {
+    width: 100%;
+    height: 94%;
+    background: rgb(0, 0, 0);
+    padding: 0.15rem 0 0 0.1rem;
+    position: relative;
+    overflow: hidden;
+    background-image: url("https://4kwallpapers.com/images/walls/thumbs_3t/20828.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    .icons {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      .icon {
+        width: 6rem;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        position: absolute;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.1);
+        }
+
+        &:active {
+          border: 2px solid #ffffff30;
+        }
+
+        img {
+          width: 50%;
+          height: 50%;
+          object-fit: contain;
+        }
+
+        p {
+          margin-top: 0.2rem;
+          font-size: 0.6rem;
+          text-align: center;
+          font-weight: 500;
+          color: rgb(235, 235, 235);
+          font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+            "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+        }
+      }
+    }
+
+    .context-menu {
+      position: absolute;
+      z-index: 11;
+      display: none;
+      background: #222222;
+      border-radius: 4px;
+      border: 1px solid #898989;
+      color: whitesmoke;
+      min-width: 8rem;
+
+      ul {
+        padding: 0.1rem;
+        list-style: none;
+        li {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0.3rem 0.3rem 0.5rem 0.3rem;
+          cursor: default;
+
+          &:hover {
+            background: #ffffff3b;
+          }
+          i {
+            color: rgb(156, 156, 156);
+          }
+
+          .left {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+          }
+        }
+      }
+
+      .left {
+        i {
+          font-size: 1.1rem;
+        }
+        img {
+          width: 1.2rem;
+        }
+      }
+    }
+
+    .calculator {
+      background: rgba(72, 72, 72, 0.9);
+      width: 286px;
+      z-index: 12;
+      position: absolute;
+      top: 10%;
+      left: 30%;
+      display: flex;
+      flex-direction: column;
+      font-family: "Arimo", sans-serif;
+      user-select: none;
+      border-radius: 0.5rem;
+      padding: 0.5rem;
+      cursor: default;
+
+      &.hidden {
+        display: none;
+      }
+
+      .title-bar {
+        height: 22px;
+        display: flex;
+        align-items: center;
+        padding: 0 6px;
+        gap: 6px;
+        cursor: move;
+      }
+
+      .title-bar span {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .close-btn {
+        background: #ff5f57;
+        cursor: pointer;
+      }
+      .min-btn {
+        background: #ffbd2e;
+      }
+      .max-btn {
+        background: #28c840;
+      }
+
+      .display {
+        color: white;
+        font-size: 2.6rem;
+        padding: 10px;
+        text-align: right;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-gap: 1rem;
+
+        button {
+          border-radius: 50%;
+          font-weight: 600;
+          padding: 18px 0;
+          font-size: 1.1rem;
+          border: none;
+          outline: none;
+          background: #333;
+          color: white;
+          cursor: pointer;
+          transition: background 0.2s;
+
+          &:hover {
+            background: #3b3b3b;
+          }
+
+          &:active {
+            scale: 0.9;
+          }
+        }
+
+        .orange {
+          background: #ff9500;
+          color: white;
+
+          &:hover {
+            background: #e08300;
+          }
+        }
+
+        .gray {
+          background: #a5a5a5;
+          color: black;
+          font-weight: 600;
+
+          &:hover {
+            background: #929191;
+          }
+        }
+
+        .zero {
+          grid-column: span 2;
+          border-radius: 2rem;
+          text-align: start;
+          padding: 0 1.5rem;
+        }
+      }
+    }
+
+    .notepadWindow {
+      position: absolute;
+      top: 15%;
+      left: 20%;
+      width: 470px;
+      height: 350px;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+        "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+      z-index: 12;
+
+      &.hidden {
+        display: none;
+      }
+      .titleBar {
+        height: 28px;
+        background: #f2f2f2;
+        display: flex;
+        align-items: center;
+        padding: 0 8px;
+        border-bottom: 1px solid #ccc;
+
+        .noteCloseBtn {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: #ff5f56;
+          margin-right: 8px;
+          cursor: pointer;
+          border: 1px solid #e0443e;
+        }
+
+        .title {
+          font-size: 0.9rem;
+          color: #333;
+          font-weight: bold;
+        }
+      }
+
+      .noteArea {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 8px;
+        font-family: "Courier New", Courier, monospace;
+        // font-family: "Dancing Script", cursive;
+        resize: none;
+        font-size: 1.3rem;
+        word-spacing: -5px;
+      }
+    }
+
+    .terminal {
+      width: 600px;
+      height: 400px;
+      background: #111;
+      color: #00ff00;
+      font-family: monospace;
+      border-radius: 6px;
+      border: 1px solid #444;
+      position: absolute;
+      top: 20%;
+      left: 20%;
+      z-index: 13;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none; // Prevent clicks when hidden
+      transition: opacity 0.52s cubic-bezier(0.19, 1, 0.22, 1),
+        transform 0.32s ease;
+
+      &.show {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+      }
+
+      &.hide {
+        opacity: 0;
+        transform: scale(0.85);
+        pointer-events: none;
+      }
+
+      &.hidden {
+        display: none;
+      }
+
+      .terminal-header {
+        background: #222;
+        height: 2.5rem;
+        display: flex;
+        align-items: center;
+        padding: 0 8px;
+        cursor: move;
+        border-radius: 6px 6px 0 0;
+        border-top-left-radius: 6px;
+        border-top-right-radius: 6px;
+
+        .close-btn {
+          width: 14px;
+          height: 14px;
+          background: #ff5f57;
+          border-radius: 50%;
+          margin-right: 8px;
+          cursor: pointer;
+          border: 1px solid #e0443e;
+        }
+        p {
+          flex: 1;
+          text-align: center;
+          color: #aaa;
+          font-size: 1rem;
+        }
+      }
+      .terminal-body {
+        flex: 1;
+        padding: 8px;
+        overflow-y: auto;
+        font-size: 0.9rem;
+        line-height: 1.4;
+
+        pre {
+          margin: 0;
+        }
+
+        .input-line {
+          display: flex;
+          align-items: center;
+
+          span {
+            color: #00ff00;
+            margin-right: 4px;
+          }
+          input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 0.9rem;
+          }
+        }
+      }
+    }
+
+    .appWindow {
+      // instagram
+      width: 80%;
+      height: 80%;
+      background: rgba(25, 25, 25, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: absolute;
+      top: 10%;
+      left: 10%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 14;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      transition: all 0.3s ease;
+      transform-origin: center;
+      animation-duration: 0.6s;
+      animation-fill-mode: both;
+
+      &.opening {
+        animation-name: instaMacOpen;
+      }
+
+      &.resizing {
+        user-select: none;
+        cursor: nwse-resize;
+      }
+
+      &.hidden {
+        display: none;
+      }
+
+      .appHeader {
+        height: 2rem;
+        background: rgba(50, 50, 50, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 0.5rem;
+        font-size: 0.8rem;
+        color: whitesmoke;
+
+        span {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          display: inline-block;
+          margin-right: 0.4rem;
+        }
+
+        .closeBtn {
+          background: #ff5f57;
+          cursor: pointer;
+        }
+        .min-btn {
+          background: #ffbd2e;
+        }
+        .max-btn {
+          background: #28c840;
+        }
+      }
+
+      .appContent {
+        flex: 1;
+
+        iframe {
+          width: 100%;
+          height: 100%;
+          border: none;
+        }
+      }
+    }
+
+    .browser-window {
+      width: 75%;
+      height: 75%;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      // opacity: 0;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 13;
+
+      &.active {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+
+      .topbar {
+        height: 28px;
+        background: linear-gradient(180deg, #e8e8e8, #cfcfcf);
+        display: flex;
+        align-items: center;
+        padding: 0 8px;
+        gap: 6px;
+
+        .mac-btn {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          cursor: pointer;
+
+          &.red {
+            background: #ff605c;
+          }
+          &.yellow {
+            background: #ffbd44;
+          }
+          &.green {
+            background: #00ca4e;
+          }
+        }
+        p {
+          font-size: 0.8rem;
+          color: #333;
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+
+      .browser-content {
+        display: flex;
+        flex-direction: column;
+        height: calc(100% - 28px);
+        background: #f5f5f5;
+
+        .address-bar {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          gap: 0.4rem;
+          padding: 0.4rem;
+          background: #e4e4e4;
+          border-bottom: 1px solid #ccc;
+          position: relative;
+
+          img {
+            position: absolute;
+            width: 2rem;
+            left: 1.8%;
+          }
+
+          input {
+            flex: 1;
+            padding: 0.5rem 3rem;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            outline: none;
+            font-size: 1.5rem;
+            width: 50%;
+          }
+
+          button {
+            padding: 0.5rem 3rem;
+            border: none;
+            border-radius: 6px;
+            background: #007aff;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+
+            &:hover {
+              background: #005ecb;
+            }
+
+            &:active{
+              transform: scale(0.90);
+            }
+          }
+        }
+      }
+      .web-view {
+        flex: 1;
+        background: #fff;
+        padding: 1rem;
+        overflow: auto;
+      }
+      iframe {
+        width: 100%;
+        height: calc(100% - 28px);
+        border: none;
+      }
+
+      &.closing {
+        transform: translate(-50%, -50%) scale(0.7);
+        opacity: 0;
+      }
+    }
+
+    @keyframes instaMacOpen {
+      0% {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+      80% {
+        transform: scale(0.95);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+  }
+  .taskBar {
+    position: relative;
+    width: 100%;
+    background: green;
+    height: calc(100% - 94%);
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    padding: 0.1rem 0.6rem;
+    gap: 1rem;
+    user-select: none;
+
+    .weathers {
+      color: #fff;
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      position: absolute;
+      left: 1%;
+      cursor: default;
+      padding: 0.2rem 3rem 0.2rem 0.33rem;
+
+      &:hover {
+        background: #ffffff1d;
+        border-radius: 0.3rem;
+      }
+      img {
+        width: 2rem;
+        object-fit: contain;
+      }
+      .we-text {
+        font-size: 0.7rem;
+        p:nth-child(2) {
+          color: #e4e4e4;
+        }
+      }
+    }
+
+    .weather-card {
+      position: absolute;
+      left: 0;
+      bottom: 3.5rem;
+      width: 15rem;
+      padding: 1rem;
+      border-radius: 1rem;
+      backdrop-filter: blur(15px);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transform: translateX(-110%);
+      opacity: 0;
+      transition: all 0.4s ease;
+      color: white;
+
+      .weather-header {
+        text-align: center;
+        margin-bottom: 0.5rem;
+
+        h3 {
+          font-size: 1rem;
+          font-weight: 600;
+        }
+      }
+
+      .weather-body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+
+        img {
+          width: 3rem;
+          height: 3rem;
+        }
+
+        .temp {
+          font-size: 1.5rem;
+          font-weight: 700;
+        }
+
+        .condition {
+          font-size: 0.9rem;
+        }
+      }
+    }
+
+    .weathers:hover + .weather-card,
+    .weather-card:hover {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .apps {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      position: absolute;
+      left: 45%;
+      transform: translate(-50%);
+      transition: all 0.5s ease;
+      .app {
+        padding: 0.2rem 0.5rem;
+        img {
+          width: 1.8rem;
+        }
+
+        &:hover {
+          background: #ffffff1d;
+          border-radius: 0.3rem;
+          transform: scale(1.15);
+        }
+
+        &:active {
+          border-bottom: 2px solid rgb(0, 60, 255);
+        }
+      }
+    }
+
+    .systemLife {
+      color: whitesmoke;
+      padding: 0.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 2;
+
+      &:hover {
+        background: #ffffff2b;
+        border-radius: 0.3rem;
+      }
+
+      span {
+        position: relative;
+      }
+    }
+
+    .toolTip {
+      position: absolute;
+      bottom: 3.5rem;
+      right: 7rem;
+      background: #e730f0;
+      z-index: 2;
+      color: #fff;
+      padding: 0.3rem 0.5rem;
+      border-radius: 0.3rem;
+      font-size: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+    .toolTip.show {
+      opacity: 1;
+    }
+
+    .date-time {
+      font-size: 0.85rem;
+      color: rgb(248, 248, 248);
+      text-align: end;
+      padding: 0.1rem 0.25rem;
+      cursor: default;
+
+      &:hover {
+        background: #ffffff2b;
+        border-radius: 0.3rem;
+      }
+    }
+
+    .calendar-popup {
+      position: absolute;
+      right: 0.5rem;
+      bottom: 3.5rem;
+      width: 18rem;
+      padding: 1rem;
+      border-radius: 1rem;
+      backdrop-filter: blur(15px) saturate(180%);
+      -webkit-backdrop-filter: blur(15px) saturate(180%);
+      background: rgba(40, 40, 40, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-family: sans-serif;
+      display: none;
+      animation: fadeIn 0.25s ease;
+
+      .calendar-header {
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.25rem;
+        text-align: center;
+        font-size: 0.75rem;
+
+        div {
+          padding: 0.3rem;
+          border-radius: 0.4rem;
+        }
+
+        .today {
+          background: #ffffff33;
+          font-weight: bold;
+          color: #fff;
+        }
+      }
+    }
+
+    .startMenu {
+      position: absolute;
+      bottom: 3.2rem;
+      left: 45%;
+      transform: translateX(-50%) scale(0.9);
+      width: 22rem;
+      height: 25rem;
+      background: rgba(30, 30, 30, 0.85);
+      border-radius: 0.8rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+
+      .startContent {
+        padding: 1rem;
+        color: white;
+
+        .bottom {
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          gap: 8.8rem;
+        }
+
+        .top {
+          font-family: "Inter", sans-serif;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 0.5rem;
+          h3 {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+          }
+
+          .right {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+          }
+        }
+
+        .grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+
+          .sApp {
+            // background: #ffffff10;
+            border-radius: 0.5rem;
+            padding: 0.3rem 0.3rem 0.9rem 0.3rem;
+            text-align: center;
+            font-size: 0.75rem;
+            width: 5rem;
+            height: 5rem;
+
+            img {
+              width: 75%;
+              height: 75%;
+              object-fit: cover;
+            }
+
+            &:hover {
+              background: #ffffff20;
+            }
+          }
+        }
+
+        .bottomRow {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding-top: 0.8rem;
+          border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+          .profile {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+
+            img {
+              width: 1.6rem;
+              height: 1.5rem;
+              border-radius: 50%;
+              object-fit: cover;
+            }
+          }
+        }
+      }
+    }
+
+    .startMenu.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .systemSlide {
+      position: absolute;
+      bottom: 3.2rem;
+      right: 0.6rem;
+      width: 18rem;
+      background: rgba(30, 30, 30, 0.95);
+      backdrop-filter: blur(15px);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 0 15px #0006;
+      color: white;
+      transform: translateY(150%);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s ease;
+
+      &.show {
+        transform: translateY(0%);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .quickGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.7rem;
+
+        .tile {
+          background: rgba(255, 255, 255, 0.07);
+          border-radius: 0.6rem;
+          text-align: center;
+          padding: 0.6rem 0.4rem;
+          cursor: pointer;
+          transition: background 0.2s;
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.15);
+          }
+
+          &.active {
+            background: #4da3ff; // ON color like Windows 11 blue
+            box-shadow: 0 0 8px #4da3ffb3;
+          }
+
+          i {
+            font-size: 1.2rem;
+          }
+
+          p {
+            font-size: 0.65rem;
+            margin-top: 0.2rem;
+          }
+        }
+      }
+
+      .sliders {
+        margin-top: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+
+        .sliderBox {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+
+          i {
+            font-size: 1rem;
+          }
+
+          input[type="range"] {
+            flex: 1;
+            accent-color: #4da3ff;
+            cursor: pointer;
+          }
+        }
+      }
+
+      .batteryInfo {
+        margin-top: 0.8rem;
+        font-size: 0.8rem;
+        text-align: center;
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+}
